@@ -1,0 +1,21 @@
+Dim swApp As Object
+Sub main()
+    On Error GoTo Failed
+    Set swApp = Application.SldWorks
+    Dim folder As String
+    Dim exe As String
+    Dim cmd As String
+    Dim sh As Object
+    folder = swApp.GetCurrentMacroPathFolder
+    exe = folder & "\SWMerge.exe"
+    If Dir(exe) = "" Then
+        MsgBox "Keep SWMerge.exe and SWMerge.swb in the same folder.", 48, "SWMerge"
+        Exit Sub
+    End If
+    cmd = Chr(34) & exe & Chr(34) & " " & CStr(swApp.GetProcessID)
+    Set sh = CreateObject("WScript.Shell")
+    sh.Run cmd, 1, False
+    Exit Sub
+Failed:
+    MsgBox Err.Description, 48, "SWMerge"
+End Sub
